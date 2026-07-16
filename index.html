@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wavey — Adaptive Music Player</title>
+    <meta name="description" content="A warm, cozy music player that adapts to your mood." />
+    <meta name="theme-color" content="#2A2421" id="theme-meta" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <h1 class="logo">✦ Wavey</h1>
+        <nav class="nav">
+          <button class="nav-btn active" data-view="home">
+            <span class="nav-ic">☕</span><span>Home</span>
+          </button>
+          <button class="nav-btn" data-view="browse">
+            <span class="nav-ic">✨</span><span>Discover</span>
+          </button>
+          <button class="nav-btn" data-view="liked">
+            <span class="nav-ic">🤎</span><span>Liked Songs</span>
+          </button>
+        </nav>
+        
+        <div class="mood-section">
+          <p class="mood-title">How are you feeling?</p>
+          <div class="mood-grid">
+            <button class="mood-btn active" data-mood="cozy">Cozy</button>
+            <button class="mood-btn" data-mood="joyful">Joyful</button>
+            <button class="mood-btn" data-mood="sad">Sad</button>
+            <button class="mood-btn" data-mood="chill">Chill</button>
+          </div>
+        </div>
+
+        <p class="hint">Tip: The player adapts to your vibe. Pick a mood above.</p>
+        <p id="offline-flag" class="offline-flag" hidden>● Offline Mode</p>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input id="search" type="search" placeholder="Search for artists, songs, or vibes..." aria-label="Search" />
+            <button id="search-clear" class="search-clear" hidden aria-label="Clear search">✕</button>
+          </div>
+        </header>
+        <div id="content" class="content"></div>
+      </main>
+
+      <nav class="mobile-tabbar">
+        <button class="tab-btn active" data-view="home"><span class="tab-ic">☕</span><span>Home</span></button>
+        <button class="tab-btn" data-view="browse"><span class="tab-ic">✨</span><span>Discover</span></button>
+        <button class="tab-btn" data-view="liked"><span class="tab-ic">🤎</span><span>Liked</span></button>
+      </nav>
+
+      <footer class="player">
+        <div class="np">
+          <div class="np-art-wrap">
+            <img id="np-art" alt="" />
+          </div>
+          <div class="np-meta">
+            <div class="np-title-row">
+              <span id="np-title" class="np-title">Nothing playing</span>
+              <span id="loading-spinner" class="loader" hidden></span>
+            </div>
+            <div id="np-artist" class="np-artist">Find a song to relax to</div>
+          </div>
+          <button id="btn-like" class="like-btn" title="Save to Liked Songs" aria-pressed="false">♡</button>
+        </div>
+
+        <div class="controls">
+          <div class="buttons">
+            <button id="btn-shuffle" title="Shuffle">🔀</button>
+            <button id="btn-prev" title="Previous">⏮</button>
+            <button id="btn-play" class="play" title="Play / Pause">▶</button>
+            <button id="btn-next" title="Next">⏭</button>
+            <button id="btn-repeat" title="Repeat">🔁</button>
+          </div>
+          <div class="progress">
+            <span id="t-current">0:00</span>
+            <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek" />
+            <span id="t-total">0:00</span>
+          </div>
+        </div>
+
+        <div class="right">
+          <button id="btn-mute" class="icon-btn" title="Mute">🔊</button>
+          <input id="volume" type="range" min="0" max="100" step="1" value="80" aria-label="Volume" />
+        </div>
+      </footer>
+    </div>
+
+    <!-- Hidden YouTube Player Container -->
+    <div id="yt-player" class="hidden-player"></div>
+    
+    <div id="toast" class="toast" hidden></div>
+    
+    <!-- External APIs -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
